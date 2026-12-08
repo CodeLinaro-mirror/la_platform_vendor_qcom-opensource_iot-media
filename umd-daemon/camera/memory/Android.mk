@@ -10,6 +10,10 @@ LOCAL_CPP_EXTENSION := .cc
 
 LOCAL_SRC_FILES := camera_memory_interface.cc
 
+ifneq (,$(filter $(TARGET_BOARD_PLATFORM), sun lahaina lahaina612))
+USE_AIDL_ALLOCATOR := true
+endif
+
 ifdef USE_AIDL_ALLOCATOR
 LOCAL_SRC_FILES += allocator_aidl_interface.cc
 else
